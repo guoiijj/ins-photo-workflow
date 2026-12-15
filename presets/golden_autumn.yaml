@@ -1,0 +1,33 @@
+# 暖金秋日 — 黄金时刻 / 秋天 / 暖色室内 / 逆光
+name: golden_autumn
+label: 暖金秋日
+tagline: 高光染金、阴影留暖、空气感与胶片颗粒
+when: 日落黄金时刻、秋天树叶、逆光、暖灯室内
+targets: { contrast: 25.0, sat: 38.0 }
+auto_exposure: { lift_below: 0.54, lift_to: 0.66, max_lift: 0.40, pull_above: 0.99, pull_to: 0.96, max_pull: 0.15 }
+selective:
+  sky:   { hue: 212, sat: 1.050, val: 1.000, shift: 0.20, lo: 185, hi: 252, sat_min: 0.10 }
+  green: { hue: 92,  sat: 1.130, val: 0.970, shift: 0.45, lo: 58,  hi: 165, sat_min: 0.08 }
+postfx:
+  white_balance: { temp: 0.018, tint: 0.004 }
+  exposure: { stops: 0.0 }
+  highlight_rolloff: { knee: 0.76, strength: 0.32 }
+  lift_gamma_gain:
+    lift: [0.0, 0.0, 0.0]
+    gamma: [1.0, 1.0, 1.0]
+    gain: [1.0, 1.0, 1.0]
+  split_toning:
+    shadow: [0.003, 0.0015, -0.0015]
+    highlight: [0.0045, 0.002, -0.0045]
+    strength: 0.32
+  tone_curve: { strength: 0.32, pivot: 0.44 }
+  vibrance: { vibrance: 0.085, saturation: 1.03, skin_protect: 0.55 }
+  halation: { threshold: 0.76, radius_frac: 0.012, tint: [1.0, 0.62, 0.40], strength: 0.35 }
+  distortion: { k: 0.0 }
+  chromatic_aberration: { amount: 0.0004 }
+  vignette: { strength: 0.11, feather: 0.5 }
+  black_point: { lift: 0.005 }
+  clarity: { amount: 0.10, radius_frac: 0.025 }
+  grain: { luma: 0.016, chroma: 0.004, size: 0.65, floor: 0.15 }
+  sharpen: { amount: 0.22, radius_frac: 0.0014, halo: 0.0 }
+  jpeg: { quality: 93, cycles: 0 }

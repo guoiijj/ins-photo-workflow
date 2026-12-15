@@ -1,0 +1,2 @@
+把要修的照片（jpg / png / heic 都行）丢进这个文件夹，双击上一层的「一键修图.cmd」即可。
+成片在 out\final，左右对比图在 out\compare。

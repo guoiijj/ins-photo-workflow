@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INS 风修图工作流 · 9 张参考风格图实测</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 22px 20px 44px;
+    background: var(--background, #0e0f12);
+    color: var(--foreground, #e9eaee);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  header { margin-bottom: 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: .3px; font-weight: 650; }
+  .sub { color: var(--muted-foreground, #9aa0ab); font-size: 13px; margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .legend button {
+    border: 1px solid var(--border, #2a2d35); background: var(--card, #16181d); color: inherit;
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+  }
+  .legend button.active { border-color: var(--accent, #6ea8fe); color: var(--accent, #6ea8fe); }
+  .links { margin-top: 10px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .links a { color: var(--accent, #6ea8fe); font-size: 12.5px; text-decoration: none; border-bottom: 1px dashed currentColor; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--card, #15171c); border: 1px solid var(--border, #262932); border-radius: 14px; overflow: hidden; }
+  .ba { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #0a0a0b; user-select: none; cursor: ew-resize; }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .ba .before { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+  .ba .divider { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }
+  .ba .divider::after {
+    content: "↔"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.95); color: #111;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .ba .tag { position: absolute; top: 10px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; backdrop-filter: blur(6px); }
+  .ba .tag.left { left: 10px; }
+  .ba .tag.right { right: 10px; }
+  .ba input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .meta { padding: 11px 13px 13px; }
+  .row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .name { font-size: 13.5px; font-weight: 600; letter-spacing: .2px; }
+  .badge { font-size: 11.5px; color: var(--accent, #7fb0ff); border: 1px solid currentColor; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .desc { color: var(--muted-foreground, #9aa0ab); font-size: 12px; margin-top: 4px; }
+  .stats { color: var(--muted-foreground, #9aa0ab); font-size: 11px; margin-top: 5px; font-variant-numeric: tabular-nums; opacity: .85; }
+  footer { margin-top: 22px; color: var(--muted-foreground, #8b919c); font-size: 12px; }
+  code { background: rgba(127,127,127,.16); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>INS 风修图工作流 · 9 张参考风格图实测</h1>
+    <p class="sub">每张图由 ins.py 从原图重新裁成 4:5 → 自动选预设 → 自动曝光/力度 → 选择性调色 → 胶片影调。拖动白色分割线看对比，点上方标签按预设筛选。</p>
+    <div class="links"><a href="web/index.html">→ 另一组：网上找的 6 张素材样张实测</a></div>
+    <div class="legend" id="legend"></div>
+  </header>
+  <main class="grid" id="grid">
+    <article class="card" data-preset="moody_rich">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/01_stadium_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/01_stadium_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">01_stadium.jpg</span><span class="badge">浓郁暗调</span></div>
+        <div class="desc">暗部深沉、绿与蓝更浓、微冷阴影配暖高光</div>
+        <div class="stats">对比 15.4→16.0 · 饱和 56.9→61.2 · 蓝天 53→53 · 绿植 76→79 · 明度 17→17</div>
+      </div>
+    </article>
+    <article class="card" data-preset="day_azure">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/02_tower_bridge_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/02_tower_bridge_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">02_tower_bridge.jpg</span><span class="badge">晴日蔚蓝</span></div>
+        <div class="desc">天空更深更蓝、草木浓郁、通透锐利</div>
+        <div class="stats">对比 21.5→21.8 · 饱和 42.5→47.0 · 蓝天 46→51 · 绿植 38→36 · 明度 36→35</div>
+      </div>
+    </article>
+    <article class="card" data-preset="night_warm">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/03_dim_room_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/03_dim_room_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">03_dim_room.jpg</span><span class="badge">暖夜胶片</span></div>
+        <div class="desc">灯火染金、暗部保留细节、蓝调天空更沉、颗粒更粗</div>
+        <div class="stats">对比 15.2→15.6 · 饱和 37.9→41.4 · 蓝天 41→43 · 绿植 51→39 · 明度 22→21</div>
+      </div>
+    </article>
+    <article class="card" data-preset="golden_autumn">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/04_tree_sun_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/04_tree_sun_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">04_tree_sun.jpg</span><span class="badge">暖金秋日</span></div>
+        <div class="desc">高光染金、阴影留暖、空气感与胶片颗粒</div>
+        <div class="stats">对比 27.3→27.8 · 饱和 44.9→49.6 · 蓝天 31→32 · 绿植 52→57 · 明度 25→25</div>
+      </div>
+    </article>
+    <article class="card" data-preset="golden_autumn">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/05_park_bench_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/05_park_bench_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">05_park_bench.jpg</span><span class="badge">暖金秋日</span></div>
+        <div class="desc">高光染金、阴影留暖、空气感与胶片颗粒</div>
+        <div class="stats">对比 28.7→29.2 · 饱和 37.6→40.0 · 蓝天 19→18 · 绿植 55→60 · 明度 30→30</div>
+      </div>
+    </article>
+    <article class="card" data-preset="golden_autumn">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/06_color_room_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/06_color_room_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">06_color_room.jpg</span><span class="badge">暖金秋日</span></div>
+        <div class="desc">高光染金、阴影留暖、空气感与胶片颗粒</div>
+        <div class="stats">对比 22.6→24.1 · 饱和 27.9→32.6 · 蓝天 27→29 · 绿植 37→45 · 明度 43→42</div>
+      </div>
+    </article>
+    <article class="card" data-preset="night_warm">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/07_wine_table_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/07_wine_table_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">07_wine_table.jpg</span><span class="badge">暖夜胶片</span></div>
+        <div class="desc">灯火染金、暗部保留细节、蓝调天空更沉、颗粒更粗</div>
+        <div class="stats">对比 7.9→7.7 · 饱和 60.4→66.1 · 蓝天 71→59 · 绿植 82→63 · 明度 7→7</div>
+      </div>
+    </article>
+    <article class="card" data-preset="night_warm">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/08_eiffel_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/08_eiffel_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">08_eiffel.jpg</span><span class="badge">暖夜胶片</span></div>
+        <div class="desc">灯火染金、暗部保留细节、蓝调天空更沉、颗粒更粗</div>
+        <div class="stats">对比 19.7→20.2 · 饱和 42.9→45.5 · 蓝天 59→63 · 绿植 35→32 · 明度 28→27</div>
+      </div>
+    </article>
+    <article class="card" data-preset="day_azure">
+      <div class="ba" style="--p:50%">
+        <img class="after" src="gallery/09_amsterdam_after.jpg" alt="修后" loading="lazy">
+        <img class="before" src="gallery/09_amsterdam_before.jpg" alt="原图" loading="lazy">
+        <span class="tag left">原图</span>
+        <span class="tag right">修后</span>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="拖动对比" oninput="setSplit(this)">
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="name">09_amsterdam.jpg</span><span class="badge">晴日蔚蓝</span></div>
+        <div class="desc">天空更深更蓝、草木浓郁、通透锐利</div>
+        <div class="stats">对比 23.1→24.2 · 饱和 45.8→49.7 · 蓝天 52→57 · 绿植 69→74 · 明度 50→49</div>
+      </div>
+    </article></main>
+  <footer>拖动图上的滑块对比原图 / 修后。命令行重跑：<code>python ins.py run 你的照片文件夹</code></footer>
+<script>
+  function setSplit(el) {
+    el.closest('.ba').style.setProperty('--p', el.value + '%');
+  }
+  (function() {
+    const cards = [...document.querySelectorAll('.card')];
+    const legend = document.getElementById('legend');
+    const seen = new Map();
+    cards.forEach(c => { const k = c.dataset.preset; if (!seen.has(k)) seen.set(k, c.querySelector('.badge').textContent); });
+    const mk = (label, key) => {
+      const b = document.createElement('button');
+      b.textContent = label; b.dataset.k = key; if (key === 'all') b.classList.add('active');
+      b.onclick = () => {
+        legend.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        cards.forEach(c => { c.style.display = (key === 'all' || c.dataset.preset === key) ? '' : 'none'; });
+      };
+      legend.appendChild(b);
+    };
+    mk('全部', 'all');
+    seen.forEach((label, key) => mk(label, key));
+  })();
+</script>
+</body>
+</html>

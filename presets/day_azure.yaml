@@ -1,0 +1,33 @@
+# 晴日蔚蓝 — 白天户外 / 晴天 / 旅行建筑 / 海边
+name: day_azure
+label: 晴日蔚蓝
+tagline: 天空更深更蓝、草木浓郁、通透锐利
+when: 白天户外、晴天、城市与建筑、海边、草坪
+targets: { contrast: 21.5, sat: 42.0 }
+auto_exposure: { lift_below: 0.58, lift_to: 0.70, max_lift: 0.45, pull_above: 0.985, pull_to: 0.95, max_pull: 0.25 }
+selective:
+  sky:   { hue: 211, sat: 1.110, val: 1.000, shift: 0.35, lo: 185, hi: 252, sat_min: 0.10 }
+  green: { hue: 86,  sat: 1.070, val: 0.985, shift: 0.28, lo: 58,  hi: 165, sat_min: 0.08 }
+postfx:
+  white_balance: { temp: 0.015, tint: 0.0 }
+  exposure: { stops: 0.0 }
+  highlight_rolloff: { knee: 0.78, strength: 0.32 }
+  lift_gamma_gain:
+    lift: [0.0, 0.0, 0.0]
+    gamma: [1.0, 1.0, 1.0]
+    gain: [1.0, 1.0, 1.0]
+  split_toning:
+    shadow: [-0.002, 0.0, 0.003]
+    highlight: [0.003, 0.0015, -0.003]
+    strength: 0.30
+  tone_curve: { strength: 0.42, pivot: 0.45 }
+  vibrance: { vibrance: 0.06, saturation: 1.03, skin_protect: 0.55 }
+  halation: { threshold: 0.84, radius_frac: 0.009, tint: [1.0, 0.70, 0.48], strength: 0.22 }
+  distortion: { k: 0.0 }
+  chromatic_aberration: { amount: 0.0005 }
+  vignette: { strength: 0.08, feather: 0.5 }
+  black_point: { lift: 0.005 }
+  clarity: { amount: 0.16, radius_frac: 0.025 }
+  grain: { luma: 0.012, chroma: 0.003, size: 0.6, floor: 0.15 }
+  sharpen: { amount: 0.28, radius_frac: 0.0014, halo: 0.0 }
+  jpeg: { quality: 93, cycles: 0 }

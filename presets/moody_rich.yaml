@@ -1,0 +1,33 @@
+# 浓郁暗调 — 球场 / 演唱会 / 夜色里的高饱和场景
+name: moody_rich
+label: 浓郁暗调
+tagline: 暗部深沉、绿与蓝更浓、微冷阴影配暖高光
+when: 低光但色彩浓烈的场景：球场、舞台、霓虹、夜景绿植
+targets: { contrast: 15.5, sat: 50.0 }
+auto_exposure: { lift_below: 0.30, lift_to: 0.40, max_lift: 0.30, pull_above: 1.01, pull_to: 1.0, max_pull: 0.0 }
+selective:
+  sky:   { hue: 210, sat: 1.100, val: 0.990, shift: 0.25, lo: 185, hi: 255, sat_min: 0.12 }
+  green: { hue: 86,  sat: 1.140, val: 0.985, shift: 0.22, lo: 55,  hi: 170, sat_min: 0.12 }
+postfx:
+  white_balance: { temp: 0.0, tint: 0.0 }
+  exposure: { stops: 0.0 }
+  highlight_rolloff: { knee: 0.70, strength: 0.34 }
+  lift_gamma_gain:
+    lift: [0.0, 0.0, 0.0]
+    gamma: [1.0, 1.0, 1.0]
+    gain: [1.0, 1.0, 1.0]
+  split_toning:
+    shadow: [-0.002, 0.001, 0.003]
+    highlight: [0.003, 0.001, -0.003]
+    strength: 0.26
+  tone_curve: { strength: 0.28, pivot: 0.42 }
+  vibrance: { vibrance: 0.10, saturation: 1.045, skin_protect: 0.5 }
+  halation: { threshold: 0.70, radius_frac: 0.011, tint: [1.0, 0.60, 0.40], strength: 0.28 }
+  distortion: { k: 0.0 }
+  chromatic_aberration: { amount: 0.0004 }
+  vignette: { strength: 0.13, feather: 0.5 }
+  black_point: { lift: 0.002 }
+  clarity: { amount: 0.16, radius_frac: 0.025 }
+  grain: { luma: 0.020, chroma: 0.005, size: 0.7, floor: 0.16 }
+  sharpen: { amount: 0.28, radius_frac: 0.0014, halo: 0.0 }
+  jpeg: { quality: 93, cycles: 0 }

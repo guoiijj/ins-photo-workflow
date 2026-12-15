@@ -1,0 +1,18 @@
+# local env / tools
+.venv/
+.tools/
+__pycache__/
+*.pyc
+*.pyo
+
+# generated outputs (docs/ is the committed static site)
+out/
+
+# inbox: keep the instruction file only
+inbox/*
+!inbox/把照片放这里.txt
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
