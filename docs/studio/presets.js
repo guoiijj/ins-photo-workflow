@@ -7,8 +7,15 @@ export const PRESETS = {
   "tagline": "天空更深更蓝、草木浓郁、通透锐利",
   "when": "白天户外、晴天、城市与建筑、海边、草坪",
   "targets": {
-   "contrast": 21.5,
-   "sat": 42.0
+   "contrast": 25.0,
+   "sat": 48.0
+  },
+  "fit": {
+   "sat": 1.4,
+   "con": 1.1,
+   "blue_sat": 1.45,
+   "blue_val": 0.87,
+   "green_sat": 1.3
   },
   "auto_exposure": {
    "lift_below": 0.58,
@@ -21,8 +28,8 @@ export const PRESETS = {
   "selective": {
    "sky": {
     "hue": 211,
-    "sat": 1.11,
-    "val": 1.0,
+    "sat": 1.38,
+    "val": 0.95,
     "shift": 0.35,
     "lo": 185,
     "hi": 252,
@@ -30,8 +37,8 @@ export const PRESETS = {
    },
    "green": {
     "hue": 86,
-    "sat": 1.07,
-    "val": 0.985,
+    "sat": 1.35,
+    "val": 0.9,
     "shift": 0.28,
     "lo": 58,
     "hi": 165,
@@ -40,15 +47,15 @@ export const PRESETS = {
   },
   "theme": {
    "white_balance": {
-    "temp": 0.015,
+    "temp": 0.012,
     "tint": 0.0
    },
    "exposure": {
-    "stops": 0.0
+    "stops": -0.03
    },
    "highlight_rolloff": {
-    "knee": 0.78,
-    "strength": 0.32
+    "knee": 0.75,
+    "strength": 0.44
    },
    "lift_gamma_gain": {
     "lift": [
@@ -78,15 +85,15 @@ export const PRESETS = {
      0.0015,
      -0.003
     ],
-    "strength": 0.3
+    "strength": 0.34
    },
    "tone_curve": {
-    "strength": 0.42,
+    "strength": 0.44,
     "pivot": 0.45
    },
    "vibrance": {
-    "vibrance": 0.06,
-    "saturation": 1.03,
+    "vibrance": 0.16,
+    "saturation": 1.07,
     "skin_protect": 0.55
    },
    "halation": {
@@ -97,7 +104,7 @@ export const PRESETS = {
      0.7,
      0.48
     ],
-    "strength": 0.22
+    "strength": 0.3
    },
    "distortion": {
     "k": 0.0
@@ -106,25 +113,25 @@ export const PRESETS = {
     "amount": 0.0005
    },
    "vignette": {
-    "strength": 0.08,
+    "strength": 0.1,
     "feather": 0.5,
     "roundness": 1.0
    },
    "black_point": {
-    "lift": 0.005
+    "lift": 0.012
    },
    "clarity": {
-    "amount": 0.16,
+    "amount": 0.2,
     "radius_frac": 0.025
    },
    "grain": {
-    "luma": 0.012,
-    "chroma": 0.003,
+    "luma": 0.016,
+    "chroma": 0.004,
     "size": 0.6,
     "floor": 0.15
    },
    "sharpen": {
-    "amount": 0.28,
+    "amount": 0.32,
     "radius_frac": 0.0014,
     "halo": 0.0
    },
@@ -140,8 +147,15 @@ export const PRESETS = {
   "tagline": "高光染金、阴影留暖、空气感与胶片颗粒",
   "when": "日落黄金时刻、秋天树叶、逆光、暖灯室内",
   "targets": {
-   "contrast": 25.0,
-   "sat": 38.0
+   "contrast": 28.0,
+   "sat": 46.0
+  },
+  "fit": {
+   "sat": 1.26,
+   "con": 1.08,
+   "blue_sat": 1.22,
+   "blue_val": 0.8,
+   "green_sat": 1.55
   },
   "auto_exposure": {
    "lift_below": 0.54,
@@ -154,8 +168,8 @@ export const PRESETS = {
   "selective": {
    "sky": {
     "hue": 212,
-    "sat": 1.05,
-    "val": 1.0,
+    "sat": 1.25,
+    "val": 0.94,
     "shift": 0.2,
     "lo": 185,
     "hi": 252,
@@ -163,9 +177,9 @@ export const PRESETS = {
    },
    "green": {
     "hue": 92,
-    "sat": 1.13,
-    "val": 0.97,
-    "shift": 0.45,
+    "sat": 1.35,
+    "val": 0.86,
+    "shift": 0.6,
     "lo": 58,
     "hi": 165,
     "sat_min": 0.08
@@ -173,15 +187,15 @@ export const PRESETS = {
   },
   "theme": {
    "white_balance": {
-    "temp": 0.018,
+    "temp": 0.022,
     "tint": 0.004
    },
    "exposure": {
-    "stops": 0.0
+    "stops": -0.04
    },
    "highlight_rolloff": {
-    "knee": 0.76,
-    "strength": 0.32
+    "knee": 0.72,
+    "strength": 0.42
    },
    "lift_gamma_gain": {
     "lift": [
@@ -207,19 +221,19 @@ export const PRESETS = {
      -0.0015
     ],
     "highlight": [
-     0.0045,
-     0.002,
-     -0.0045
+     0.0055,
+     0.0025,
+     -0.005
     ],
-    "strength": 0.32
+    "strength": 0.36
    },
    "tone_curve": {
-    "strength": 0.32,
+    "strength": 0.42,
     "pivot": 0.44
    },
    "vibrance": {
-    "vibrance": 0.085,
-    "saturation": 1.03,
+    "vibrance": 0.18,
+    "saturation": 1.07,
     "skin_protect": 0.55
    },
    "halation": {
@@ -239,15 +253,15 @@ export const PRESETS = {
     "amount": 0.0004
    },
    "vignette": {
-    "strength": 0.11,
+    "strength": 0.12,
     "feather": 0.5,
     "roundness": 1.0
    },
    "black_point": {
-    "lift": 0.005
+    "lift": 0.012
    },
    "clarity": {
-    "amount": 0.1,
+    "amount": 0.16,
     "radius_frac": 0.025
    },
    "grain": {
@@ -257,7 +271,7 @@ export const PRESETS = {
     "floor": 0.15
    },
    "sharpen": {
-    "amount": 0.22,
+    "amount": 0.3,
     "radius_frac": 0.0014,
     "halo": 0.0
    },
@@ -273,8 +287,15 @@ export const PRESETS = {
   "tagline": "灯火染金、暗部保留细节、蓝调天空更沉、颗粒更粗",
   "when": "夜晚街拍、蓝调时刻、暖灯室内、餐桌与小酒馆",
   "targets": {
-   "contrast": 18.5,
-   "sat": 38.0
+   "contrast": 21.0,
+   "sat": 46.0
+  },
+  "fit": {
+   "sat": 1.32,
+   "con": 1.04,
+   "blue_sat": 1.12,
+   "blue_val": 0.92,
+   "green_sat": 0.85
   },
   "auto_exposure": {
    "lift_below": 0.22,
@@ -287,8 +308,8 @@ export const PRESETS = {
   "selective": {
    "sky": {
     "hue": 219,
-    "sat": 1.13,
-    "val": 1.0,
+    "sat": 1.3,
+    "val": 0.94,
     "shift": 0.28,
     "lo": 190,
     "hi": 255,
@@ -296,8 +317,8 @@ export const PRESETS = {
    },
    "green": {
     "hue": 88,
-    "sat": 1.08,
-    "val": 0.985,
+    "sat": 1.3,
+    "val": 0.9,
     "shift": 0.18,
     "lo": 58,
     "hi": 165,
@@ -306,15 +327,15 @@ export const PRESETS = {
   },
   "theme": {
    "white_balance": {
-    "temp": 0.024,
+    "temp": 0.028,
     "tint": 0.006
    },
    "exposure": {
-    "stops": 0.0
+    "stops": -0.03
    },
    "highlight_rolloff": {
-    "knee": 0.7,
-    "strength": 0.28
+    "knee": 0.66,
+    "strength": 0.4
    },
    "lift_gamma_gain": {
     "lift": [
@@ -344,15 +365,15 @@ export const PRESETS = {
      0.003,
      -0.004
     ],
-    "strength": 0.36
+    "strength": 0.38
    },
    "tone_curve": {
-    "strength": 0.32,
+    "strength": 0.4,
     "pivot": 0.42
    },
    "vibrance": {
-    "vibrance": 0.12,
-    "saturation": 1.04,
+    "vibrance": 0.2,
+    "saturation": 1.07,
     "skin_protect": 0.55
    },
    "halation": {
@@ -372,15 +393,15 @@ export const PRESETS = {
     "amount": 0.0004
    },
    "vignette": {
-    "strength": 0.14,
+    "strength": 0.15,
     "feather": 0.5,
     "roundness": 1.0
    },
    "black_point": {
-    "lift": 0.002
+    "lift": 0.01
    },
    "clarity": {
-    "amount": 0.1,
+    "amount": 0.14,
     "radius_frac": 0.025
    },
    "grain": {
@@ -390,7 +411,7 @@ export const PRESETS = {
     "floor": 0.18
    },
    "sharpen": {
-    "amount": 0.22,
+    "amount": 0.28,
     "radius_frac": 0.0014,
     "halo": 0.0
    },
@@ -406,8 +427,15 @@ export const PRESETS = {
   "tagline": "暗部深沉、绿与蓝更浓、微冷阴影配暖高光",
   "when": "低光但色彩浓烈的场景：球场、舞台、霓虹、夜景绿植",
   "targets": {
-   "contrast": 15.5,
-   "sat": 50.0
+   "contrast": 17.5,
+   "sat": 56.0
+  },
+  "fit": {
+   "sat": 1.25,
+   "con": 1.03,
+   "blue_sat": 1.3,
+   "blue_val": 0.8,
+   "green_sat": 1.1
   },
   "auto_exposure": {
    "lift_below": 0.3,
@@ -420,8 +448,8 @@ export const PRESETS = {
   "selective": {
    "sky": {
     "hue": 210,
-    "sat": 1.1,
-    "val": 0.99,
+    "sat": 1.3,
+    "val": 0.92,
     "shift": 0.25,
     "lo": 185,
     "hi": 255,
@@ -429,8 +457,8 @@ export const PRESETS = {
    },
    "green": {
     "hue": 86,
-    "sat": 1.14,
-    "val": 0.985,
+    "sat": 1.4,
+    "val": 0.88,
     "shift": 0.22,
     "lo": 55,
     "hi": 170,
@@ -446,8 +474,8 @@ export const PRESETS = {
     "stops": 0.0
    },
    "highlight_rolloff": {
-    "knee": 0.7,
-    "strength": 0.34
+    "knee": 0.68,
+    "strength": 0.4
    },
    "lift_gamma_gain": {
     "lift": [
@@ -477,15 +505,15 @@ export const PRESETS = {
      0.001,
      -0.003
     ],
-    "strength": 0.26
+    "strength": 0.3
    },
    "tone_curve": {
-    "strength": 0.28,
+    "strength": 0.38,
     "pivot": 0.42
    },
    "vibrance": {
-    "vibrance": 0.1,
-    "saturation": 1.045,
+    "vibrance": 0.22,
+    "saturation": 1.08,
     "skin_protect": 0.5
    },
    "halation": {
@@ -505,25 +533,25 @@ export const PRESETS = {
     "amount": 0.0004
    },
    "vignette": {
-    "strength": 0.13,
+    "strength": 0.14,
     "feather": 0.5,
     "roundness": 1.0
    },
    "black_point": {
-    "lift": 0.002
+    "lift": 0.01
    },
    "clarity": {
-    "amount": 0.16,
+    "amount": 0.18,
     "radius_frac": 0.025
    },
    "grain": {
-    "luma": 0.02,
+    "luma": 0.022,
     "chroma": 0.005,
     "size": 0.7,
     "floor": 0.16
    },
    "sharpen": {
-    "amount": 0.28,
+    "amount": 0.32,
     "radius_frac": 0.0014,
     "halo": 0.0
    },
@@ -541,6 +569,13 @@ export const PRESETS = {
   "targets": {
    "contrast": 25.0,
    "sat": 38.0
+  },
+  "fit": {
+   "sat": 1.5,
+   "con": 1.05,
+   "blue_sat": 1.38,
+   "blue_val": 0.86,
+   "green_sat": 1.8
   },
   "auto_exposure": {
    "lift_below": 0.54,

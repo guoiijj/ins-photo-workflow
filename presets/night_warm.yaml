@@ -3,15 +3,16 @@ name: night_warm
 label: 暖夜胶片
 tagline: 灯火染金、暗部保留细节、蓝调天空更沉、颗粒更粗
 when: 夜晚街拍、蓝调时刻、暖灯室内、餐桌与小酒馆
-targets: { contrast: 18.5, sat: 38.0 }
+targets: { contrast: 21.0, sat: 46.0 }
+fit: { sat: 1.32, con: 1.04, blue_sat: 1.12, blue_val: 0.92, green_sat: 0.85 }
 auto_exposure: { lift_below: 0.22, lift_to: 0.30, max_lift: 0.30, pull_above: 1.01, pull_to: 1.0, max_pull: 0.0 }
 selective:
-  sky:   { hue: 219, sat: 1.130, val: 1.000, shift: 0.28, lo: 190, hi: 255, sat_min: 0.12 }
-  green: { hue: 88,  sat: 1.080, val: 0.985, shift: 0.18, lo: 58,  hi: 165, sat_min: 0.10 }
+  sky:   { hue: 219, sat: 1.300, val: 0.940, shift: 0.28, lo: 190, hi: 255, sat_min: 0.12 }
+  green: { hue: 88,  sat: 1.300, val: 0.900, shift: 0.18, lo: 58,  hi: 165, sat_min: 0.10 }
 postfx:
-  white_balance: { temp: 0.024, tint: 0.006 }
-  exposure: { stops: 0.0 }
-  highlight_rolloff: { knee: 0.70, strength: 0.28 }
+  white_balance: { temp: 0.028, tint: 0.006 }
+  exposure: { stops: -0.03 }
+  highlight_rolloff: { knee: 0.66, strength: 0.40 }
   lift_gamma_gain:
     lift: [0.0, 0.0, 0.0]
     gamma: [1.0, 1.0, 1.0]
@@ -19,15 +20,15 @@ postfx:
   split_toning:
     shadow: [0.001, 0.0005, 0.001]
     highlight: [0.006, 0.003, -0.004]
-    strength: 0.36
-  tone_curve: { strength: 0.32, pivot: 0.42 }
-  vibrance: { vibrance: 0.12, saturation: 1.04, skin_protect: 0.55 }
+    strength: 0.38
+  tone_curve: { strength: 0.40, pivot: 0.42 }
+  vibrance: { vibrance: 0.20, saturation: 1.07, skin_protect: 0.55 }
   halation: { threshold: 0.64, radius_frac: 0.014, tint: [1.0, 0.60, 0.36], strength: 0.40 }
   distortion: { k: 0.0 }
   chromatic_aberration: { amount: 0.0004 }
-  vignette: { strength: 0.14, feather: 0.5 }
-  black_point: { lift: 0.002 }
-  clarity: { amount: 0.10, radius_frac: 0.025 }
+  vignette: { strength: 0.15, feather: 0.5 }
+  black_point: { lift: 0.010 }
+  clarity: { amount: 0.14, radius_frac: 0.025 }
   grain: { luma: 0.026, chroma: 0.006, size: 0.72, floor: 0.18 }
-  sharpen: { amount: 0.22, radius_frac: 0.0014, halo: 0.0 }
+  sharpen: { amount: 0.28, radius_frac: 0.0014, halo: 0.0 }
   jpeg: { quality: 92, cycles: 0 }

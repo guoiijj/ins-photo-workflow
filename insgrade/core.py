@@ -375,23 +375,23 @@ def auto_exposure_stops(rgb: np.ndarray, cfg: dict) -> float:
 
 
 def auto_strength_scale(st: dict, preset: dict) -> float:
-    """照片本身已经够「浓」时自动收力，避免把已经调过的图推过头。
+    """照片本身已经够「浓」时自动收一点力，避免把已经调过的图推过头。
 
-    punch = 0.5*(对比度/目标 + 饱和度/目标)。punch≤0.88 → 满力 1.0；
-    punch≥1.00 → 0.45 力；中间线性过渡。
+    punch = 0.65*(饱和度/目标) + 0.35*(对比度/目标)。punch≤0.80 → 满力 1.0；
+    punch≥0.85 → 0.50 力；中间线性过渡。（参考图本身 punch≈0.7–1.0，会收到 0.5–1.0）
     """
     tg = preset["meta"].get("targets")
     if not tg:
         return 1.0
     r_con = st["contrast_sd"] / float(tg.get("contrast", 20.0))
     r_sat = st["sat_mean"] / float(tg.get("sat", 40.0))
-    punch = 0.5 * (r_con + r_sat)  # 对比与饱和取平均：某一项过头也会收力
-    if punch <= 0.88:
+    punch = 0.65 * r_sat + 0.35 * r_con  # 饱和为主、对比为辅（高对比低饱和的图不该被收力）
+    if punch <= 0.80:
         scale = 1.0
-    elif punch >= 1.00:
-        scale = 0.45
+    elif punch >= 0.85:
+        scale = 0.50
     else:
-        scale = 1.0 - 0.55 * (punch - 0.88) / 0.12
+        scale = 1.0 - 0.50 * (punch - 0.80) / 0.05
     return float(round(scale, 3))
 
 

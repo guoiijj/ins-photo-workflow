@@ -246,7 +246,7 @@ const SLIDER_GROUPS = [
     title: "影调",
     sliders: [
       { id: "exposure", label: "曝光 EV", min: -0.6, max: 0.5, step: 0.02, d: 2, get: (p) => p.theme.exposure.stops, set: (p, v) => { p.theme.exposure.stops = v; } },
-      { id: "tone_curve", label: "对比 S 曲线", min: 0, max: 0.5, step: 0.01, d: 2, get: (p) => p.theme.tone_curve.strength, set: (p, v) => { p.theme.tone_curve.strength = v; } },
+      { id: "tone_curve", label: "对比 S 曲线", min: 0, max: 0.65, step: 0.01, d: 2, get: (p) => p.theme.tone_curve.strength, set: (p, v) => { p.theme.tone_curve.strength = v; } },
       { id: "highlight", label: "高光滚降", min: 0, max: 0.8, step: 0.02, d: 2, get: (p) => p.theme.highlight_rolloff.strength, set: (p, v) => { p.theme.highlight_rolloff.strength = v; } },
       { id: "wb", label: "白平衡 暖↔冷", min: -0.03, max: 0.05, step: 0.002, d: 3, get: (p) => p.theme.white_balance.temp, set: (p, v) => { p.theme.white_balance.temp = v; } },
       { id: "clarity", label: "清晰度", min: 0, max: 0.3, step: 0.01, d: 2, get: (p) => p.theme.clarity.amount, set: (p, v) => { p.theme.clarity.amount = v; } },

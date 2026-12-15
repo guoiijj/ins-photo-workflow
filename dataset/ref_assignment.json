@@ -1,0 +1,19 @@
+{
+ "moody_rich": [
+  "samples\\01_stadium"
+ ],
+ "day_azure": [
+  "samples\\02_tower_bridge",
+  "samples\\09_amsterdam"
+ ],
+ "night_warm": [
+  "samples\\03_dim_room",
+  "samples\\07_wine_table",
+  "samples\\08_eiffel"
+ ],
+ "golden_autumn": [
+  "samples\\04_tree_sun",
+  "samples\\05_park_bench",
+  "samples\\06_color_room"
+ ]
+}

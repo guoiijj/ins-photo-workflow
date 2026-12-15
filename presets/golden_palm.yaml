@@ -6,6 +6,7 @@ label: 暖阳金绿
 tagline: 金褐光斑、棕榈深绿、浅墙不过曝
 when: 黄金时刻的浅色墙面 / 棕榈与草坪 / 暖光逆光
 targets: { contrast: 25.0, sat: 38.0 }
+fit: { sat: 1.50, con: 1.05, blue_sat: 1.38, blue_val: 0.86, green_sat: 1.80 }
 auto_exposure: { lift_below: 0.54, lift_to: 0.66, max_lift: 0.40, pull_above: 0.99, pull_to: 0.96, max_pull: 0.15 }
 selective:
   sky:   { hue: 212, sat: 1.650, val: 0.860, shift: 0.45, lo: 185, hi: 252, sat_min: 0.10 }

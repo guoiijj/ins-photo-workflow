@@ -1,0 +1,31 @@
+[
+ {
+  "label": "day now",
+  "base": "day_azure"
+ },
+ {
+  "label": "day bp .012",
+  "base": "day_azure",
+  "set": {
+   "black_point.lift": 0.012
+  }
+ },
+ {
+  "label": "day bp .018",
+  "base": "day_azure",
+  "set": {
+   "black_point.lift": 0.018
+  }
+ },
+ {
+  "label": "golden now",
+  "base": "golden_autumn"
+ },
+ {
+  "label": "golden bp .012",
+  "base": "golden_autumn",
+  "set": {
+   "black_point.lift": 0.012
+  }
+ }
+]

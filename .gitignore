@@ -16,3 +16,11 @@ inbox/*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# training dataset: keep the manifests, not the images
+dataset/raw/
+dataset/thumbs/
+dataset/teacher_sheets/
+dataset/thumb_stats.json
+dataset/list.json
+dataset/_pull.log

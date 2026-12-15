@@ -504,11 +504,11 @@ export function autoStrengthScale(st, preset) {
   if (!tg) return 1;
   const rCon = st.contrast_sd / (tg.contrast || 20);
   const rSat = st.sat_mean / (tg.sat || 40);
-  const punch = 0.5 * (rCon + rSat);
+  const punch = 0.65 * rSat + 0.35 * rCon;
   let scale;
-  if (punch <= 0.88) scale = 1;
-  else if (punch >= 1.0) scale = 0.45;
-  else scale = 1 - (0.55 * (punch - 0.88)) / 0.12;
+  if (punch <= 0.80) scale = 1;
+  else if (punch >= 0.85) scale = 0.5;
+  else scale = 1 - (0.5 * (punch - 0.80)) / 0.05;
   return r3(scale);
 }
 
@@ -912,27 +912,33 @@ export function processImage(img, preset, opts = {}) {
 
 // ───────────────────────── AI 自动调参（闭环拟合） ─────────────────────────
 
-function fitTargets(st0, preset) {
+const FIT_DEFAULT = { sat: 1.35, con: 1.10, blue_sat: 1.30, blue_val: 0.88, green_sat: 1.30 };
+
+/** 自动调参的目标：预设的「明显度倍率」profile（presets/*.yaml 的 fit:，由训练得到）× 当前力度 scale。
+ *  输出/输入的目标倍率随 scale 线性缩放（scale<1 时不硬推到满力水平）。st0 用原尺寸图的统计。 */
+function fitTargets(st0, preset, scale) {
   const hasGreen = st0.green_px >= 6 && st0.green_sat != null && st0.green_val != null;
   const hasBlue = st0.blue_px >= 1.2 && st0.blue_sat != null && st0.blue_val != null;
-  const desiredSat = st0.sat_mean >= 44 ? st0.sat_mean : clamp(st0.sat_mean + 0.6 * (43 - st0.sat_mean), 30, 44);
+  const f = { ...FIT_DEFAULT, ...(preset.fit || {}) };
+  const sc = clamp(scale == null ? 1 : scale, 0.4, 1.2);
+  const ratio = (k) => 1 + (f[k] - 1) * sc;
   return {
     hasGreen, hasBlue,
-    desiredSat,
-    targetCon: preset.targets.contrast,
-    targetGSat: hasGreen ? clamp(st0.green_sat + (60 - st0.green_sat) * 0.8, 40, 62) : 0,
-    targetGVal: hasGreen ? clamp(Math.min(st0.green_val * 0.92, 29), 15, 30) : 0,
-    targetBSat: hasBlue ? clamp(st0.blue_sat + 12, 35, 55) : 0,
-    targetBVal: hasBlue ? st0.blue_val * 0.94 : 0,
+    desiredSat: clamp(Math.max(st0.sat_mean * ratio("sat"), Math.min(48, st0.sat_mean + 12)), 30, 66),
+    targetCon: clamp(Math.max(preset.targets.contrast, st0.contrast_sd * ratio("con")), 14, 36),
+    targetGSat: hasGreen ? clamp(st0.green_sat * ratio("green_sat"), 32, 92) : 0,
+    targetGVal: hasGreen ? clamp(Math.min(st0.green_val * 0.92, 29), 14, 30) : 0,
+    targetBSat: hasBlue ? clamp(st0.blue_sat * ratio("blue_sat"), 28, 88) : 0,
+    targetBVal: hasBlue ? clamp(st0.blue_val * ratio("blue_val"), 6, 92) : 0,
     clipTarget: Math.max(2.5, st0.hi_clip * 1.8),
   };
 }
 
 function fitError(st, t, st0) {
   let e = Math.abs(st.sat_mean - t.desiredSat) / 8 + Math.abs(st.contrast_sd - t.targetCon) / 5;
-  if (t.hasGreen) e += Math.abs(st.green_sat - t.targetGSat) / 10 + Math.abs(st.green_val - t.targetGVal) / 7;
-  if (t.hasBlue) e += Math.abs(st.blue_sat - t.targetBSat) / 10;
-  e += Math.max(0, st.white_p99 - 99.2) * 1.5 + Math.max(0, st.hi_clip - t.clipTarget) * 0.8;
+  if (t.hasGreen) e += Math.abs(st.green_sat - t.targetGSat) / 10;
+  if (t.hasBlue) e += Math.abs(st.blue_sat - t.targetBSat) / 10 + Math.abs(st.blue_val - t.targetBVal) / 9;
+  e += Math.max(0, st.white_p99 - 99.4) * 1.5 + Math.max(0, st.hi_clip - t.clipTarget) * 0.8;
   e += Math.max(0, st0.mean_lum - 9 - st.mean_lum) / 8;
   return e;
 }
@@ -962,7 +968,7 @@ export function autoFit(img, baseName = "auto", opts = {}) {
 
   const autoStop = p.auto_exposure && Object.keys(p.auto_exposure).length ? autoExposureStops(full, p.auto_exposure) : 0;
   const scale = autoStrengthScale(st0, p);
-  const t = fitTargets(st0, p);
+  const t = fitTargets(st0Full, p, scale);
 
   const init = {
     vib: th.vibrance.vibrance,
@@ -1016,7 +1022,7 @@ export function autoFit(img, baseName = "auto", opts = {}) {
     } else if (st.white_p99 < 92 && st.mean_lum < st0.mean_lum - 7) {
       k.exp = clamp(k.exp + 0.02, -0.35, 0.15);
     }
-    k.tc = clamp(k.tc + clamp(0.008 * (t.targetCon - st.contrast_sd), -0.03, 0.03), 0.12, 0.48);
+    k.tc = clamp(k.tc + clamp(0.008 * (t.targetCon - st.contrast_sd), -0.03, 0.03), 0.12, 0.62);
   };
 
   const trace = [];

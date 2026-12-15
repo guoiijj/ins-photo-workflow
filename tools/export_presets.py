@@ -43,6 +43,7 @@ def main() -> int:
             "tagline": raw.get("tagline", ""),
             "when": raw.get("when", ""),
             "targets": raw.get("targets", {"contrast": 20.0, "sat": 40.0}),
+            "fit": raw.get("fit", {}),
             "auto_exposure": raw.get("auto_exposure", {}),
             "selective": raw.get("selective", {}),
             "theme": theme,
