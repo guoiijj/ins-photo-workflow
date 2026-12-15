@@ -200,7 +200,7 @@ ins-photo-workflow/
 
 ## License
 
-[MIT](LICENSE) © 2026 guoiijj（含内置 postfx 的 MIT 许可，见 `postfx/LICENSE`）
+[MIT](LICENSE) © 2026 guoiijj · 第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（内置 postfx 的 MIT 全文在 `postfx/LICENSE`）
 
 ---
 
