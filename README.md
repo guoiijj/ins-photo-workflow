@@ -3,6 +3,7 @@
 把手机照片一键修成统一的「ins 风」：**4:5 竖构图、天空更深更蓝、绿植更浓更沉、暗部扎实、暖光染金、细胶片颗粒**。
 纯本地 CPU 运行（约 2.5 秒/张，成品 1080×1350），不联网、不上传；iPhone 的 HEIC 直接能读。
 
+**▶ AI 修图工作台（上传照片 → AI 自动调参 → 拖滑块微调 → 下载成片 / 预设 YAML）**：<https://guoiijj.github.io/ins-photo-workflow/studio/>
 **▶ 在线对比画廊（拖动白色分割线看原图 / 修后）**：<https://guoiijj.github.io/ins-photo-workflow/>
 · [6 张网络样张实测](https://guoiijj.github.io/ins-photo-workflow/web/) · [四预设并排图](https://guoiijj.github.io/ins-photo-workflow/sheets/sheet_09_amsterdam.jpg)
 
@@ -96,14 +97,16 @@ python ins.py sheet samples/09_amsterdam.jpg    # 一张图 × 4 预设 + 自动
 python ins.py lut -o luts                       # 重新烘焙 LUT
 python ins.py presets                           # 列出预设
 python ins.py demo                              # 跑 samples/ 并生成 HTML 画廊
-python tools/build_docs.py                      # 重建 docs/ 静态站点（GitHub Pages）
+python tools/export_presets.py                  # 预设 YAML → studio/presets.js（改了预设后跑）
+python tools/build_docs.py                      # 重建 docs/ 静态站点（画廊 + sheets + studio）
+python -m http.server 8000                      # 本地预览工作台 http://localhost:8000/studio/
 ```
 
 常用参数：
 
 | 参数 | 默认 | 说明 |
 |---|---|---|
-| `-p/--preset` | `auto` | `auto` / `day_azure` / `golden_autumn` / `night_warm` / `moody_rich`，也可给 YAML 路径 |
+| `-p/--preset` | `auto` | `auto` / `day_azure` / `golden_autumn` / `night_warm` / `moody_rich` / `golden_palm`，也可给 YAML 路径 |
 | `--ratio` | `4:5` | `4:5` `1:1` `3:4` `9:16` `16:9` `4:3` `5:4` 或 `keep` |
 | `--long` | `1350` | 成片长边（4:5 即 1080×1350；9:16 建议 1920） |
 | `--strength` | `1.0` | 总力度：0.6 更轻，1.2–1.4 更浓（作用在自动力度之上的乘数） |
@@ -115,7 +118,22 @@ python tools/build_docs.py                      # 重建 docs/ 静态站点（Gi
 
 ---
 
-## 4. 四个预设
+## 4. 浏览器工作台（AI 自动调参）
+
+打开 **<https://guoiijj.github.io/ins-photo-workflow/studio/>**（手机浏览器也行）：把照片拖进去（或点一张样张），几秒后 **AI 自动调参**跑完，之后可以拖滑块微调、拖分割线对比、下载成片 / 对比图 / 参数 YAML。
+
+- **全部在浏览器本地计算**：不上传图片、不联网、不要 API key。界面里的「AI 自动调参」= 分析画面 → 按规则选预设 → 在小尺寸上闭环迭代 9 个旋钮（鲜艳度 / 整体饱和 / 绿植饱和·明度 / 蓝天饱和·明度 / 曝光 / 高光滚降 / S 曲线）→ 回原尺寸再精修 1–3 轮 → 按参考风格指标（对比、饱和、蓝天、绿植、高光溢出、亮度）验收并打「匹配分」。
+- **引擎是 Python 版的 JS 移植**（`studio/engine.js`，逐算子对齐：选择性调色 → Bradford 白平衡 → 曝光 → 高光滚降 → 分离色调 → S 曲线 → 鲜艳度 → 光晕 → 色散 → 暗角 → 黑位 → 清晰度 → 颗粒 → 锐化）；预设数据由 `tools/export_presets.py` 从 `presets/*.yaml` 生成（`studio/presets.js`），不是手抄的。
+- **可调**：力度、曝光、对比 S 曲线、高光滚降、白平衡、清晰度、暗角、鲜艳度、整体饱和、蓝天浓度 / 明度、绿植浓度 / 明度、颗粒；开关：自动力度 / 自动曝光补偿。
+- **输出**：
+  - 「下载成片 JPG」：按当前参数在成品尺寸（长边 ≤1350，4:5 能量取景裁切已在加载时完成）重渲染；
+  - 「下载对比图」：左原图 / 右修后；
+  - 「导出参数 YAML」：格式与 `presets/*.yaml` 相同，放进 `presets/` 后 `python ins.py run 照片目录 -p 你的.yaml` 即可批量套用，`python ins.py lut` 可再烘成 `.cube`。
+- **本地跑**：`python -m http.server 8000` 后打开 <http://localhost:8000/studio/>（要用 http，不能 `file://` —— ES module 有同源限制）。
+
+---
+
+## 5. 预设（五个）
 
 | 名称 | 标签 | 适合 | 配方重点 |
 |---|---|---|---|
@@ -123,6 +141,7 @@ python tools/build_docs.py                      # 重建 docs/ 静态站点（Gi
 | `golden_autumn` | 暖金秋日 | 黄金时刻、秋叶、逆光、暖灯室内 | 白平衡 +0.018、高光分离色调染金；绿植 H→92、+13% 饱和压暗；光晕 0.35；颗粒 0.016 |
 | `night_warm` | 暖夜胶片 | 夜晚、蓝调时刻、暖灯室内、餐桌 | 暖白平衡 +0.025；天空 H→219、+13% 饱和；更重的光晕 0.40 与颗粒 0.026；暗角 0.14 |
 | `moody_rich` | 浓郁暗调 | 球场、舞台、霓虹、夜景绿植 | 冷阴影 + 暖高光分离色调；绿植 H→86、+14% 饱和；鲜艳度 0.10；颗粒 0.020 |
+| `golden_palm` | 暖阳金绿 | 黄金时刻的浅色墙 / 棕榈与草坪 / 暖光逆光 | 在 `golden_autumn` 上为「浅色瓷砖墙 + 棕榈」样片调出来的专属预设：绿植 sat 1.50 / val 0.85、蓝天 sat 1.65 / val 0.86、鲜艳度 0.26、曝光 −0.12、高光滚降 0.68/0.50 |
 
 **自动选择规则**（`analyze()` 的统计 → `detect_preset()`）：
 
@@ -136,10 +155,10 @@ python tools/build_docs.py                      # 重建 docs/ 静态站点（Gi
 
 ---
 
-## 5. 在剪映 / 达芬奇 / PR 里用同一套颜色（LUT）
+## 6. 在剪映 / 达芬奇 / PR 里用同一套颜色（LUT）
 
-`luts/ins_day_azure.cube`、`ins_golden_autumn.cube`、`ins_night_warm.cube`、`ins_moody_rich.cube`
-是用 `ins.py lut` 把预设的**逐像素色彩链**（选择性调色 → 白平衡 → 曝光 → 高光滚降 → 分离色调 → S 曲线 → 鲜艳度 → 黑位）在 33³ 格点上烘焙出来的标准 `.cube`，校验误差 ≈ 0.2/255。
+`luts/ins_day_azure.cube`、`ins_golden_autumn.cube`、`ins_night_warm.cube`、`ins_moody_rich.cube`、`ins_golden_palm.cube`
+是用 `ins.py lut` 把预设的**逐像素色彩链**（选择性调色 → 白平衡 → 曝光 → 高光滚降 → 分离色调 → S 曲线 → 鲜艳度 → 黑位）在 33³ 格点上烘焙出来的标准 `.cube`，校验误差 0.20–0.49/255。
 
 - **剪映专业版**：调节 → LUT → 导入 LUT → 选 `ins_xxx.cube`，强度 60–85；颗粒再手动给 10–15、锐化 5 左右（LUT 不含颗粒/暗角/锐化这类空间效果）。
 - **DaVinci Resolve**：节点上右键 → LUT → 选文件；或用 LUT 节点。
@@ -148,19 +167,21 @@ python tools/build_docs.py                      # 重建 docs/ 静态站点（Gi
 
 ---
 
-## 6. 项目结构
+## 7. 项目结构
 
 ```
 ins-photo-workflow/
 ├─ ins.py                 命令行入口：run / sheet / lut / presets / demo
 ├─ insgrade/              管线代码（core 影调与色彩、lut 烘焙、gallery 对比图与画廊）
 ├─ postfx/                内置的 0xBeycan/postfx v1.2.0 引擎（MIT，见 postfx/LICENSE）
-├─ presets/*.yaml         4 个预设（可直接改数值）
-├─ luts/*.cube            导出的 3D LUT（剪映/达芬奇/PR/PS 可用）
+├─ presets/*.yaml         5 个预设（4 个通用 + golden_palm 专属预设）
+├─ luts/*.cube            导出的 3D LUT ×5（剪映/达芬奇/PR/PS 可用）
+├─ studio/                浏览器工作台（index.html · style.css · app.js · engine.js · presets.js · 4 张样张）
 ├─ samples/*.jpg          9 张参考风格图
 ├─ web_samples/*.jpg      网上找的 6 张素材样张（Lorem Picsum / Unsplash）
-├─ docs/                  GitHub Pages 静态站点（index.html + 可拖动对比画廊）
-├─ tools/build_docs.py    重建 docs/
+├─ docs/                  GitHub Pages 静态站点（index.html + 可拖动对比画廊 + sheets + studio 副本）
+├─ tools/build_docs.py    重建 docs/（画廊 + sheets + 拷贝 studio）
+├─ tools/export_presets.py  presets/*.yaml → studio/presets.js
 ├─ analysis/              量风格、验证、质量护栏的脚本
 ├─ inbox/                 把照片丢这里，双击「一键修图.cmd」
 ├─ 一键修图.cmd / 看四个预设.cmd / 安装依赖.cmd
@@ -169,7 +190,7 @@ ins-photo-workflow/
 
 ---
 
-## 7. 验证（脚本都在 `analysis/`）
+## 8. 验证（脚本都在 `analysis/`）
 
 - **闭环不跑偏**：把 9 张参考图本身再跑一遍（它们已经是目标风格），自动力度收到 0.45–1.0 倍，结果饱和 +2.5~+5.8（极暗的酒桌那张最高）、对比 −0.2~+1.5、蓝天色相 ±1°、绿植色相 ≤5°——说明不会把已经修好的照片推过头。
 - **压平测试**：把参考图的对比度 ×0.92、饱和 ×0.90、加一点灰雾模拟「未修的 iPhone 原片」，再跑管线，关键指标基本回到参考水平（`analysis/validate_adaptive.py`）：
@@ -184,13 +205,15 @@ ins-photo-workflow/
   | 06 彩色客厅 | 20.5 → 22.2（22.6） | 21.9 → 26.5（27.9） | — |
   | 01 球场 | 14.0 → 15.5（15.4） | 39.3 → 53.9（57.5） | 33 → 41（55） |
 
-- **LUT 校验**：随机 4000 个颜色，LUT 查表 vs 原色彩链 MAE 0.20–0.24/255。
+- **LUT 校验**：随机 4000 个颜色，LUT 查表 vs 原色彩链 MAE 0.20–0.49/255。
+- **浏览器引擎 vs Python**：同一张图、同一预设、同一强度下逐像素比对（4 张样片）：去颗粒后平均绝对误差约 1.3–2.9/255（颗粒用 JS 随机流，统计一致、像素不同）；`golden_palm` 上 JS vs Python：饱和 35.04 vs 35.02、对比 28.64 vs 28.64、绿植饱和 57.01 vs 57.01、蓝天 37.39 vs 37.11。
+- **工作台端到端自测**（headless Edge 打开 `studio/index.html?selftest=1`）：载入样张 → 4:5 裁切 → AI 自动调参 → 出图 → 导出 YAML 全链路通过，约 2.3 秒。暖阳棕榈样张自动选 `golden_autumn`、匹配 94 分：饱和 22.0→33.9、绿植 30→54、高光溢出 1.2%→1.9%、推荐参数与手工调的 `golden_palm` 很接近；其余样张：阿姆斯特丹 88 分（高光溢出 3.6%→0.2%）、逆光树 82 分、铁塔 92 分。
 - **质量护栏**（`analysis/quality_check.py`）：参考图与 6 张网络样张上，高光溢出（≥254）最多 +1.0%（高光窗景那张），其余 ≤ +0.4%；死黑（亮度<2%）最多 +3%（球场这类本就大面积暗部的图），没有大面积新增过曝/死黑。
 - **网络素材实测**：6 张非参考图里低饱和的 3 张，饱和 17→20、20→25、23→28，对比 28→30、29→31，变化清楚可见；原本已经很浓的 3 张自动收到 0.45 倍，只做轻微统一（见在线画廊的 web 页）。
 
 ---
 
-## 8. 开源项目与素材来源
+## 9. 开源项目与素材来源
 
 - **引擎**：[0xBeycan/postfx](https://github.com/0xBeycan/postfx)（MIT）——白平衡/曝光/高光滚降/分离色调/S 曲线/鲜艳度/光晕/暗角/颗粒/锐化等算子与主题机制；本仓库内置 v1.2.0 源码于 `postfx/`，许可证见 `postfx/LICENSE`。
 - **LUT 烘焙思路**：[homm/color-filters-reconstruction](https://github.com/homm/color-filters-reconstruction)——用色彩立方/3D LUT 重建 Instagram 滤镜。
@@ -204,10 +227,11 @@ ins-photo-workflow/
 
 ---
 
-## 9. 已知限制 & 可以往下加的东西
+## 10. 已知限制 & 可以往下加的东西
 
-- 场景识别是**启发式规则**，判偏了直接 `-p 名字` 指定；`report.json` 里能看每张为什么被这样判（before 统计）。
+- 场景识别是**启发式规则**，判偏了直接 `-p 名字` 指定（工作台里可以直接选预设再点「✨ 重新调参」）；`report.json` 里能看每张为什么被这样判（before 统计）。
+- 工作台是**单张**交互式处理；批量用命令行。手机旧机型上 AI 调参可能 5–8 秒（在 864px 上做精修）。
 - 不含 AI 扩图/换天/人像液化；这条管线专注「影调与色彩的一致性」。
 - LUT 只包含色彩；颗粒、暗角、清晰度、锐化是空间操作，只有用 `ins.py` 跑才有。
 - 批量 100 张约 4 分钟（CPU 单进程）；需要更快可在 `analysis/` 基础上用 `multiprocessing` 包一层。
-- 如果某类照片想单独一套参数（比如人像），复制一个 `presets/*.yaml` 改数值即可，`auto` 规则可按需在 `insgrade/core.py: detect_preset` 里加分支。
+- 如果某类照片想单独一套参数（比如人像），复制一个 `presets/*.yaml` 改数值即可；工作台导出的 YAML 也可以直接丢进 `presets/`。`auto` 规则可按需在 `insgrade/core.py: detect_preset`（以及 `studio/engine.js` 的同名函数）里加分支。

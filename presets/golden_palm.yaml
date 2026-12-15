@@ -1,0 +1,35 @@
+# 暖阳金绿 — 为「浅色瓷砖墙 + 棕榈 + 黄金时刻斜阳」这张样片调出来的专属预设（从 golden_autumn 出发）
+# 调整点：选择性调色更强（绿植 sat 1.13→1.50 / val 0.97→0.85 / hue 92→95 更黄绿；蓝天 sat 1.05→1.65 / val→0.86）
+#         鲜艳度 0.085→0.26；白平衡暖度 0.018→0.014；曝光 −0.12 档压住浅墙；高光滚降 0.68/0.50；S 曲线 0.32→0.30
+name: golden_palm
+label: 暖阳金绿
+tagline: 金褐光斑、棕榈深绿、浅墙不过曝
+when: 黄金时刻的浅色墙面 / 棕榈与草坪 / 暖光逆光
+targets: { contrast: 25.0, sat: 38.0 }
+auto_exposure: { lift_below: 0.54, lift_to: 0.66, max_lift: 0.40, pull_above: 0.99, pull_to: 0.96, max_pull: 0.15 }
+selective:
+  sky:   { hue: 212, sat: 1.650, val: 0.860, shift: 0.45, lo: 185, hi: 252, sat_min: 0.10 }
+  green: { hue: 95,  sat: 1.500, val: 0.850, shift: 0.60, lo: 58,  hi: 165, sat_min: 0.08 }
+postfx:
+  white_balance: { temp: 0.014, tint: 0.003 }
+  exposure: { stops: -0.12 }
+  highlight_rolloff: { knee: 0.68, strength: 0.50 }
+  lift_gamma_gain:
+    lift: [0.0, 0.0, 0.0]
+    gamma: [1.0, 1.0, 1.0]
+    gain: [1.0, 1.0, 1.0]
+  split_toning:
+    shadow: [0.003, 0.0015, -0.0015]
+    highlight: [0.0045, 0.002, -0.0045]
+    strength: 0.28
+  tone_curve: { strength: 0.30, pivot: 0.44 }
+  vibrance: { vibrance: 0.26, saturation: 1.11, skin_protect: 0.40 }
+  halation: { threshold: 0.80, radius_frac: 0.012, tint: [1.0, 0.62, 0.40], strength: 0.28 }
+  distortion: { k: 0.0 }
+  chromatic_aberration: { amount: 0.0004 }
+  vignette: { strength: 0.10, feather: 0.5 }
+  black_point: { lift: 0.005 }
+  clarity: { amount: 0.13, radius_frac: 0.025 }
+  grain: { luma: 0.016, chroma: 0.004, size: 0.65, floor: 0.15 }
+  sharpen: { amount: 0.26, radius_frac: 0.0014, halo: 0.0 }
+  jpeg: { quality: 93, cycles: 0 }

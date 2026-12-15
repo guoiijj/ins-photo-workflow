@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INS 修图工作台 · AI 自动调参</title>
+<meta name="description" content="上传照片，AI 自动调成 INS 风：4:5 构图、场景识别选预设、自动调参、下载成片与预设 YAML。全部在浏览器本地完成，图片不上传。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237fb0ff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%230d1016'/%3E%3Cpath d='M16 9a7 7 0 0 1 0 14z' fill='%237fb0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">◐</div>
+    <div>
+      <h1>INS 修图工作台</h1>
+      <p class="tag">AI 自动调参 · 4:5 构图 · 本地处理 · 图片不上传</p>
+    </div>
+  </div>
+  <nav>
+    <a href="../index.html">对比画廊</a>
+    <a href="https://github.com/guoiijj/ins-photo-workflow" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main class="app">
+  <!-- 还没有图片：拖放区 -->
+  <section id="drop" class="drop">
+    <div class="drop-inner">
+      <div class="drop-icon">🖼️</div>
+      <h2>把照片拖到这里，或点击选择</h2>
+      <p>JPG / PNG / WebP / HEIC（Safari）· 也可以直接 Ctrl / ⌘+V 粘贴 · 处理全在你的浏览器里完成，<b>图片不会上传</b></p>
+      <button class="btn primary" id="pick" type="button">选择照片</button>
+      <input type="file" id="file" accept="image/*" hidden>
+      <div class="samples">
+        <span>没有照片？试试样张：</span>
+        <button type="button" data-sample="samples/amsterdam.jpg">阿姆斯特丹</button>
+        <button type="button" data-sample="samples/tree.jpg">逆光树</button>
+        <button type="button" data-sample="samples/eiffel.jpg">铁塔蓝调</button>
+        <button type="button" data-sample="samples/palm_wall.jpg">暖阳棕榈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工作台 -->
+  <section id="studio" class="studio hidden">
+    <div class="stage">
+      <div class="ba" id="ba" style="--p:50%">
+        <canvas id="cvBefore"></canvas>
+        <canvas id="cvAfter"></canvas>
+        <span class="tag l">原图</span>
+        <span class="tag r">修后</span>
+        <div class="divider"></div>
+        <input type="range" id="wipe" min="0" max="100" value="50" aria-label="前后对比分割线">
+      </div>
+      <div class="stage-bar">
+        <div class="chips" id="chips"></div>
+        <div class="stage-actions">
+          <label class="toggle"><input type="checkbox" id="compareOn" checked> 对比滑块</label>
+          <button class="btn ghost" id="btnReset" type="button">重置</button>
+          <button class="btn ghost" id="btnChange" type="button">换一张</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="ai-box">
+        <div class="ai-head">
+          <div>
+            <strong>AI 自动调参</strong>
+            <span class="ai-sub">分析画面 → 选预设 → 迭代 9 个旋钮 → 按参考风格验收</span>
+          </div>
+          <button class="btn primary" id="btnAI" type="button">✨ 重新调参</button>
+        </div>
+        <div class="ai-status" id="aiStatus">还没有照片</div>
+        <div class="ai-changes" id="aiChanges"></div>
+      </div>
+
+      <div class="field">
+        <label for="preset">预设（场景 → 底色）</label>
+        <select id="preset"></select>
+        <p class="hint" id="presetHint"></p>
+      </div>
+
+      <div class="sliders" id="sliders"></div>
+
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="autoStrength" checked> 自动力度（画面已够浓时自动收力）</label>
+        <label class="toggle"><input type="checkbox" id="autoExposure" checked> 自动曝光补偿（只救明显欠曝 / 过曝）</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary big" id="btnDownload" type="button">下载成片 JPG <span id="dlMeta">1080×1350</span></button>
+        <div class="row2">
+          <button class="btn ghost" id="btnCompare" type="button">下载对比图</button>
+          <button class="btn ghost" id="btnYaml" type="button">导出参数 YAML</button>
+        </div>
+        <p class="hint">导出的 YAML 可以直接放进仓库 <code>presets/</code> 目录，命令行批量套用：<code>python ins.py run 照片目录 -p 你的.yaml</code>；在剪映里用则是 <code>python ins.py lut</code> 烘焙成 .cube。</p>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>引擎：<a href="https://github.com/0xBeycan/postfx" target="_blank" rel="noopener">0xBeycan/postfx</a>（MIT）+ 本仓库的裁切 / 场景识别 / 选择性调色 / 自动调参；与命令行版 <code>ins.py</code> 逐算子对齐。</p>
+  <p>风格参考：9 张旅拍参考图统计出的「深蓝天空 · 浓绿植 · 深暗部 · 暖金高光 · 微颗粒」。</p>
+</footer>
+
+<div class="busy hidden" id="busy"><div><div class="spinner"></div><span id="busyText">处理中…</span></div></div>
+<div class="toast" id="toast"></div>
+<pre id="selftest" hidden></pre>
+<script type="module" src="app.js"></script>
+</body>
+</html>
